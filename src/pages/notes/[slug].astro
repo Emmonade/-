@@ -1,0 +1,23 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
+}
+
+interface Props {
+  note: any;
+}
+
+const { note } = Astro.props;
+const { Content, headings } = await note.render();
+---
+
+<ArticleLayout entry={note} headings={headings}>
+  <Content />
+</ArticleLayout>

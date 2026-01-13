@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allNotes = await getCollection('notes');
+const sortedNotes = allNotes
+  .filter((note) => !note.data.draft)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+// Get unique tags
+const allTags = [...new Set(allNotes.flatMap((note) => note.data.tags || []))].sort();
+
+// Get tag from query params
+const searchParams = new URL(Astro.request.url).searchParams;
+const selectedTag = searchParams.get('tag');
+
+const filteredNotes = selectedTag
+  ? sortedNotes.filter((note) => note.data.tags?.includes(selectedTag))
+  : sortedNotes;
+---
+
+<BaseLayout title="Notes - Aethelgard Archive">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header -->
+    <header class="mb-12 animate-fade-in">
+      <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+        Research Notes
+      </h1>
+      <p class="text-lg text-gray-400">
+        {sortedNotes.length} {sortedNotes.length === 1 ? 'note' : 'notes'} exploring ideas at the intersection of technology and philosophy.
+      </p>
+    </header>
+
+    <!-- Tag filter -->
+    {allTags.length > 0 && (
+      <div class="mb-8">
+        <div class="flex flex-wrap gap-2">
+          <a
+            href="/notes"
+            class={`px-4 py-2 rounded-lg font-medium transition-all ${
+              !selectedTag
+                ? 'bg-cyber-blue text-cyber-dark'
+                : 'border border-cyber-blue/30 text-gray-300 hover:border-cyber-blue/50'
+            }`}
+          >
+            All
+          </a>
+          {allTags.map((tag) => (
+            <a
+              href={`/notes?tag=${tag}`}
+              class={`px-4 py-2 rounded-lg font-medium transition-all ${
+                selectedTag === tag
+                  ? 'bg-cyber-blue text-cyber-dark'
+                  : 'border border-cyber-blue/30 text-gray-300 hover:border-cyber-blue/50'
+              }`}
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Notes list -->
+    <div class="space-y-6">
+      {filteredNotes.length > 0 ? (
+        filteredNotes.map((note) => {
+          const formattedDate = new Date(note.data.date).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          });
+          const readingTime = Math.ceil((note.body.length / 200));
+
+          return (
+            <article class="glass border border-cyber-blue/20 p-6 rounded-lg hover:border-cyber-blue/50 transition-all duration-200 group animate-slide-in">
+              <div class="flex flex-col gap-4">
+                <div>
+                  <a
+                    href={`/notes/${note.slug}`}
+                    class="text-2xl font-display font-bold text-white group-hover:text-cyber-cyan transition-colors block mb-2"
+                  >
+                    {note.data.title}
+                  </a>
+                  <p class="text-gray-400 leading-relaxed">
+                    {note.data.description}
+                  </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <div class="flex flex-wrap gap-2">
+                    {note.data.tags && note.data.tags.map((tag) => (
+                      <a
+                        href={`/notes?tag=${tag}`}
+                        class="text-xs text-cyber-blue bg-cyber-blue/10 px-2 py-1 rounded hover:bg-cyber-blue/20 transition-colors"
+                      >
+                        #{tag}
+                      </a>
+                    ))}
+                  </div>
+                  <div class="flex items-center gap-4 text-sm text-gray-500">
+                    <time datetime={note.data.date.toISOString()}>
+                      {formattedDate}
+                    </time>
+                    <span>•</span>
+                    <span>{readingTime} min</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      ) : (
+        <div class="text-center py-12">
+          <p class="text-gray-400 mb-4">No notes found with this tag.</p>
+          <a href="/notes" class="text-cyber-blue hover:text-cyber-cyan transition-colors">
+            View all notes →
+          </a>
+        </div>
+      )}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .glass {
+    background: rgba(10, 14, 39, 0.5);
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .animate-slide-in {
+    animation: slideInFromLeft 0.6s ease-out;
+  }
+</style>

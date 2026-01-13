@@ -1,0 +1,112 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'notes'>;
+  headings: Array<{ depth: number; slug: string; text: string }>;
+}
+
+const { entry, headings } = Astro.props;
+const { title, description, date, tags } = entry.data;
+
+const formattedDate = new Date(date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const readingTime = Math.ceil((entry.body.length / 200));
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Article header -->
+    <header class="mb-12 animate-fade-in">
+      <div class="mb-4">
+        <time datetime={date.toISOString()} class="text-sm text-cyber-blue">
+          {formattedDate}
+        </time>
+        <span class="text-gray-500 text-sm mx-2">•</span>
+        <span class="text-sm text-gray-400">{readingTime} min read</span>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-4 leading-tight">
+        {title}
+      </h1>
+      <p class="text-lg text-gray-300 leading-relaxed">
+        {description}
+      </p>
+      {tags && tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-6">
+          {tags.map((tag) => (
+            <a
+              href={`/notes?tag=${tag}`}
+              class="inline-block px-3 py-1 text-xs font-medium text-cyber-cyan bg-cyber-blue/10 border border-cyber-blue/30 rounded hover:bg-cyber-blue/20 transition-colors"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <!-- Progress bar -->
+    <div class="fixed top-0 left-0 h-1 bg-gradient-to-r from-cyber-blue to-cyber-cyan" id="progress-bar"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      <!-- Main content -->
+      <div class="lg:col-span-3">
+        <div class="prose prose-invert max-w-none">
+          <slot />
+        </div>
+      </div>
+
+      <!-- Table of contents -->
+      {headings.length > 0 && (
+        <aside class="lg:col-span-1">
+          <div class="sticky top-24">
+            <TableOfContents headings={headings} />
+          </div>
+        </aside>
+      )}
+    </div>
+
+    <!-- Article footer -->
+    <footer class="mt-16 pt-8 border-t border-cyber-blue/20">
+      <div class="flex items-center justify-between">
+        <a href="/notes" class="text-cyber-blue hover:text-cyber-cyan transition-colors">
+          ← Back to notes
+        </a>
+        <a href="/" class="text-cyber-blue hover:text-cyber-cyan transition-colors">
+          Home →
+        </a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>
+
+<script>
+  // Reading progress bar
+  const progressBar = document.getElementById('progress-bar');
+  
+  if (progressBar) {
+    window.addEventListener('scroll', () => {
+      const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = window.scrollY;
+      const scrollPercent = windowHeight > 0 ? (scrolled / windowHeight) * 100 : 0;
+      progressBar.style.width = scrollPercent + '%';
+    });
+  }
+</script>
+
+<style>
+  .prose {
+    --tw-prose-body: rgb(224, 224, 224);
+    --tw-prose-headings: rgb(255, 255, 255);
+    --tw-prose-links: rgb(0, 217, 255);
+    --tw-prose-code: rgb(179, 102, 255);
+    --tw-prose-pre-bg: rgb(15, 23, 41);
+    --tw-prose-pre-border: rgba(0, 217, 255, 0.2);
+  }
+</style>

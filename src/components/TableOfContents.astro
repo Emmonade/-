@@ -1,0 +1,33 @@
+---
+interface Props {
+  headings: Array<{ depth: number; slug: string; text: string }>;
+}
+
+const { headings } = Astro.props;
+const filtered = headings.filter((h) => h.depth > 1 && h.depth < 4);
+---
+
+{filtered.length > 0 && (
+  <nav class="glass border border-cyber-blue/20 rounded-lg p-4">
+    <h3 class="text-sm font-bold text-cyber-cyan mb-4 uppercase tracking-wider">On this page</h3>
+    <ul class="space-y-2 text-sm">
+      {filtered.map((heading) => (
+        <li style={{ paddingLeft: `${(heading.depth - 2) * 1}rem` }}>
+          <a
+            href={`#${heading.slug}`}
+            class="text-gray-400 hover:text-cyber-cyan transition-colors block py-1"
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  nav {
+    background: rgba(10, 14, 39, 0.5);
+    backdrop-filter: blur(10px);
+  }
+</style>

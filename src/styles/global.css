@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyber-minimal base styles */
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cyber-darker text-gray-100 font-sans;
+  background-image: var(--grid-pattern);
+  background-size: 50px 50px;
+  background-attachment: fixed;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display font-bold;
+}
+
+h1 {
+  @apply text-4xl md:text-5xl lg:text-6xl tracking-tight;
+}
+
+h2 {
+  @apply text-3xl md:text-4xl tracking-tight;
+}
+
+h3 {
+  @apply text-2xl md:text-3xl;
+}
+
+/* Links */
+a {
+  @apply text-cyber-blue hover:text-cyber-cyan transition-colors duration-200;
+  text-decoration: none;
+}
+
+a:hover {
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+/* Code blocks */
+pre {
+  @apply bg-cyber-dark border border-cyber-blue/20 rounded-lg p-4 overflow-x-auto;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' result='noise' /%3E%3C/filter%3E%3Crect width='200' height='200' fill='rgba(0,217,255,0.02)' filter='url(%23noiseFilter)' /%3E%3C/svg%3E");
+}
+
+code {
+  @apply text-cyber-purple;
+}
+
+/* Blockquotes */
+blockquote {
+  @apply border-l-4 border-cyber-blue pl-4 italic text-gray-300;
+}
+
+/* Selection */
+::selection {
+  @apply bg-cyber-blue/30 text-cyber-cyan;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-cyber-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cyber-blue/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-cyber-blue;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 217, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.6);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideInFromLeft 0.6s ease-out;
+}
+
+.glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Divider */
+.divider {
+  @apply border-t border-cyber-blue/20 my-8;
+}
+
+/* Glass morphism effect */
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-lg;
+}
+
+/* Cyber grid background */
+.cyber-grid {
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(0, 217, 255, 0.05) 25%, rgba(0, 217, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 217, 255, 0.05) 75%, rgba(0, 217, 255, 0.05) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(0, 217, 255, 0.05) 25%, rgba(0, 217, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 217, 255, 0.05) 75%, rgba(0, 217, 255, 0.05) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+}
+
+/* Prose styling for markdown */
+.prose {
+  @apply max-w-none;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  @apply font-display font-bold text-white mt-8 mb-4;
+}
+
+.prose h1 {
+  @apply text-4xl;
+}
+
+.prose h2 {
+  @apply text-3xl border-b border-cyber-blue/20 pb-2;
+}
+
+.prose h3 {
+  @apply text-2xl;
+}
+
+.prose p {
+  @apply text-gray-300 leading-relaxed mb-4;
+}
+
+.prose a {
+  @apply text-cyber-blue hover:text-cyber-cyan;
+}
+
+.prose code {
+  @apply text-cyber-purple bg-cyber-dark/50 px-2 py-1 rounded;
+}
+
+.prose pre {
+  @apply bg-cyber-dark border border-cyber-blue/20 rounded-lg p-4 overflow-x-auto my-4;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-cyber-blue pl-4 italic text-gray-400 my-4;
+}
+
+.prose ul, .prose ol {
+  @apply my-4 pl-6;
+}
+
+.prose li {
+  @apply mb-2;
+}
+
+.prose li::marker {
+  @apply text-cyber-blue;
+}
+
+.prose img {
+  @apply rounded-lg my-4 border border-cyber-blue/20;
+}
+
+.prose table {
+  @apply w-full border-collapse my-4;
+}
+
+.prose th {
+  @apply bg-cyber-dark border border-cyber-blue/20 px-4 py-2 text-left font-bold text-cyber-cyan;
+}
+
+.prose td {
+  @apply border border-cyber-blue/20 px-4 py-2;
+}
+
+.prose hr {
+  @apply border-cyber-blue/20 my-8;
+}

@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About - Aethelgard Archive">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <article class="animate-fade-in">
+      <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-8">
+        About This Archive
+      </h1>
+
+      <div class="prose prose-invert max-w-none space-y-6">
+        <p class="text-lg text-gray-300 leading-relaxed">
+          Aethelgard Archive is a research node—a space for exploring ideas at the intersection of technology, 
+          philosophy, and speculative futures. Rather than a traditional blog, this is a repository for thoughts 
+          that resist easy categorization.
+        </p>
+
+        <h2 class="text-2xl font-display font-bold text-white mt-8 mb-4">
+          What you'll find here
+        </h2>
+
+        <p class="text-gray-300 leading-relaxed">
+          Essays on systems thinking, emergence, and complexity. Notes on artificial intelligence, 
+          consciousness, and the nature of intelligence itself. Speculations on the future of technology 
+          and its relationship to human flourishing. Occasionally, technical deep-dives into specific problems 
+          that fascinate me.
+        </p>
+
+        <p class="text-gray-300 leading-relaxed">
+          All writing here is long-form and designed for sustained reading. There are no hot takes, 
+          no engagement metrics, no algorithmic optimization. Just ideas that have been thought through 
+          carefully and presented with precision.
+        </p>
+
+        <h2 class="text-2xl font-display font-bold text-white mt-8 mb-4">
+          On writing and thinking
+        </h2>
+
+        <p class="text-gray-300 leading-relaxed">
+          I believe that writing is a tool for thinking. The act of articulating an idea in prose forces 
+          clarity. It reveals gaps in understanding. It transforms vague intuitions into concrete arguments.
+        </p>
+
+        <p class="text-gray-300 leading-relaxed">
+          These notes are part of that ongoing process. They're not finished products, but waypoints 
+          in a larger intellectual journey. Some ideas will evolve. Some will be abandoned. Others will 
+          crystallize into something more substantial.
+        </p>
+
+        <h2 class="text-2xl font-display font-bold text-white mt-8 mb-4">
+          Technical notes
+        </h2>
+
+        <p class="text-gray-300 leading-relaxed">
+          This site is built with <a href="https://astro.build" class="text-cyber-blue hover:text-cyber-cyan">Astro</a>, 
+          a modern static site generator. All content is written in Markdown and managed through Astro's 
+          Content Collections. The design emphasizes readability and clarity, with a cyber-minimal aesthetic 
+          that reflects my interest in the intersection of technology and design.
+        </p>
+
+        <p class="text-gray-300 leading-relaxed">
+          URLs are stable and permanent. This site is designed to be a long-term reference, not a fleeting 
+          presence on the internet. All articles are timestamped and can be cited with confidence.
+        </p>
+
+        <h2 class="text-2xl font-display font-bold text-white mt-8 mb-4">
+          Get in touch
+        </h2>
+
+        <p class="text-gray-300 leading-relaxed">
+          I'm interested in thoughtful conversations about the topics explored here. If you have ideas, 
+          critiques, or want to discuss further, feel free to reach out.
+        </p>
+
+        <div class="mt-8 p-6 glass border border-cyber-blue/20 rounded-lg">
+          <p class="text-gray-300 mb-4">
+            <strong class="text-white">Email:</strong> <a href="mailto:hello@aethelgard.com" class="text-cyber-blue hover:text-cyber-cyan">hello@aethelgard.com</a>
+          </p>
+          <p class="text-gray-300">
+            <strong class="text-white">RSS:</strong> <a href="/rss.xml" class="text-cyber-blue hover:text-cyber-cyan">Subscribe to updates</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-cyber-blue/20">
+        <a href="/" class="text-cyber-blue hover:text-cyber-cyan transition-colors font-bold">
+          ← Back to home
+        </a>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .glass {
+    background: rgba(10, 14, 39, 0.5);
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out;
+  }
+
+  .prose a {
+    @apply text-cyber-blue hover:text-cyber-cyan transition-colors;
+  }
+
+  .prose strong {
+    @apply text-white font-bold;
+  }
+
+  .prose h2 {
+    @apply border-b border-cyber-blue/20 pb-2;
+  }
+</style>
